@@ -5,7 +5,10 @@ CREATE TABLE repairs_finished (
   customer_id INT UNSIGNED NOT NULL,
   device_status VARCHAR(50) NOT NULL,
   date_finished DATE,
-  FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
+  item_id INT,
+  quantity_used INT,
+  FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+  FOREIGN KEY (item_id) REFERENCES inventory(item_id)
 ) AUTO_INCREMENT = 1000;
 
 ALTER TABLE repairs_finished
