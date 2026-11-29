@@ -1,4 +1,4 @@
 CREATE TABLE customers (
-  customer_id INT PRIMARY KEY,
+  attendance_date DATE PRIMARY KEY,
   employee_id INT
 )
