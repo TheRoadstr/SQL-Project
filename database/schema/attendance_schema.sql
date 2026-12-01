@@ -1,6 +1,9 @@
 CREATE TABLE attendance (
-  attendance_date DATE PRIMARY KEY,
-  employee_id INT,
-  time_in TIME,
-  time_out TIME
-)
+    attendance_id INT PRIMARY KEY AUTO_INCREMENT,
+    attendance_date DATE,
+    employee_id INT NOT NULL,
+    time_in TIME,
+    time_out TIME,
+    status ENUM('Present','Late','Absent','On Leave','Half Day') DEFAULT 'Present',
+    -- FOREIGN KEY (employee_id) REFERENCES employees (employee_id)
+) AUTO_INCREMENT = 100;
