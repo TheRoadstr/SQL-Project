@@ -19,4 +19,4 @@ SELECT
     a.time_out,
     a.status
 FROM attendance a
-JOIN employees e ON a.employee_id = e.employee_id
+JOIN employees e ON a.employee_id = e.employee_id;
