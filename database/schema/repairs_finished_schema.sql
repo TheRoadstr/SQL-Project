@@ -1,9 +1,9 @@
 CREATE TABLE repairs_finished (
   service_sequence INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-  ticket_id INT NOT NULL,
-  customer_id INT NOT NULL,
+  ticket_id INT UNSIGNED NOT NULL,
+  customer_id INT UNSIGNED,
   item_id INT NOT NULL,
-  admission_date DATE NOT NULL,
+  admission_date DATE NOT NULL DEFAULT (CURRENT_DATE),
   finished_date DATE,
   device_type VARCHAR(50) NOT NULL,
   device_model VARCHAR(50) NOT NULL,
