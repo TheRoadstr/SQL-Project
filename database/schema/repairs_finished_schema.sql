@@ -1,19 +1,26 @@
 CREATE TABLE repairs_finished (
-  service_seq INT AUTO_INCREMENT PRIMARY KEY,
-  admission_date DATE DEFAULT (CURRENT_DATE),
+  service_sequence INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  ticket_id INT NOT NULL,
+  customer_id INT NOT NULL,
+  item_id INT NOT NULL,
+  admission_date DATE NOT NULL,
+  finished_date DATE,
   device_type VARCHAR(50) NOT NULL,
-  customer_id INT UNSIGNED NOT NULL,
-  employee_id INT UNSIGNED,
-  device_status VARCHAR(50) NOT NULL,
-  date_finished DATE,
-  item_id INT,
+  device_model VARCHAR(50) NOT NULL,
+  device_status ENUM('Queued', 'Repairing', 'Repaired', 'On Hold', 'Witheld', 'Unrepairable') NOT NULL,
+  employee_first_name VARCHAR(50) NOT NULL, 
+  employee_last_name VARCHAR(50) NOT NULL,
   quantity_used INT,
-  ticket_number INT NOT NULL,
+  FOREIGN KEY (ticket_id) REFERENCES payments(ticket_id),
   FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
   FOREIGN KEY (item_id) REFERENCES inventory(item_id),
-  FOREIGN KEY (ticket_number) REFERENCES payments(ticket_number)
+  FOREIGN KEY (admission_date) REFERENCES customers(admission_date),
+  FOREIGN KEY (device_type) REFERENCES devices(device_type),
+  FOREIGN KEY (device_model) REFERENCES devices(device_model),
+  FOREIGN KEY (device_status) REFERENCES devices(device_status),
+  FOREIGN KEY (employee_first_name) REFERENCES employees(employee_first_name),
+  FOREIGN KEY (employee_last_name) REFERENCES employees(employee_last_name)
 ) AUTO_INCREMENT = 1000;
 
 ALTER TABLE repairs_finished
-DROP COLUMN device_type,
-DROP COLUMN device_status;
+DROP COLUMN quantity_used;
