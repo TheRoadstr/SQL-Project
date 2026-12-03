@@ -1,8 +1,8 @@
-INSERT INTO attendance (attendance_date, employee_id, time_in, time_out)
+INSERT INTO attendance (attendance_date, time_in, time_out)
 VALUES
-  (CURDATE(), 100, '07:34:12', '16:00:00'),
-  (CURDATE(), 101, '07:56:43', '16:00:00'),
-  (CURDATE(), 102, '08:02:23', '16:00:01');
+  (CURDATE(), '07:34:12', '16:00:00'),
+  (CURDATE(), '07:56:43', '16:00:00'),
+  (CURDATE(), '08:02:23', '16:00:01');
 
 -- Today's attendance for the Computer Repair Shop
 UPDATE attendance

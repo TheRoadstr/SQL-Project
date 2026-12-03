@@ -1,7 +1,7 @@
 CREATE TABLE payments (
-  payment_id int PRIMARY KEY,
-  amount int,
-  method VARCHAR(20),
-  payment_date DATE,
-  ticket_number INT
+  payment_id INT PRIMARY KEY,
+  ticket_id INT NOT NULL,
+  amount INT,
+  payment_method char(20),
+  payment_date DATE
 );
