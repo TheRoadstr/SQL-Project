@@ -1,2 +1,17 @@
-# SQL-Project
-[Project Description Here]
+# Computer Repair Shop Database
+## Description
+
+
+## Objectives
+
+
+## Database Features
+
+
+## Database Entities
+
+
+## Technologies Used
+
+
+## SQL Operations Implemented
