@@ -31,3 +31,10 @@ SQL, more specifically MariaDB, was used as the core language for all the schema
 GitHub was used for version control and collaborative workflow.
 
 ## SQL Operations Implemented
+Just a few of the SQL operations used in this database are as follows:
+-CREATE TABLE
+-INSERT
+-UPDATE
+-DELETE
+-ALTER TABLE
+-SELECT
